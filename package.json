@@ -1,0 +1,43 @@
+{
+  "name": "uno-q-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Premium IoT dashboard for controlling a UNO Q Wi-Fi LED display.",
+  "author": "Amal Babu <amalbabu34767@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "server": "node server/index.js",
+    "bridge": "node server/serial-bridge.js",
+    "bridge:wifi": "node server/wifi-bridge.js"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.51.0",
+    "clsx": "^2.1.1",
+    "framer-motion": "^11.3.0",
+    "lucide-react": "^0.400.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwind-merge": "^2.4.0",
+    "zustand": "^4.5.4"
+  },
+  "devDependencies": {
+    "express": "^4.19.2",
+    "serialport": "^12.0.0",
+    "ws": "^8.18.0",
+    "@types/node": "^20.14.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.39",
+    "tailwindcss": "^3.4.6",
+    "typescript": "^5.5.3",
+    "vite": "^5.3.4",
+    "vite-plugin-pwa": "^0.20.1"
+  }
+}

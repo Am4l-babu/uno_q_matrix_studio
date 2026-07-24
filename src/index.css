@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* UNO Q Studio — design system. Author: Amal Babu */
+
+:root {
+  color-scheme: dark;
+  --bg: #05070d;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #e8ecf4;
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Light theme override */
+:root.light {
+  color-scheme: light;
+  --bg: #eef1f7;
+}
+:root.light body {
+  background: var(--bg);
+  color: #10131b;
+}
+
+/* Animated aurora background */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.aurora::before,
+.aurora::after {
+  content: '';
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  animation: float 14s ease-in-out infinite;
+}
+.aurora::before {
+  background: radial-gradient(circle, #2f6bff, transparent 60%);
+  top: -20vmax;
+  left: -10vmax;
+}
+.aurora::after {
+  background: radial-gradient(circle, #8b5cf6, transparent 60%);
+  bottom: -20vmax;
+  right: -10vmax;
+  animation-delay: -7s;
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/[0.045] border border-white/10 backdrop-blur-xl;
+  }
+  .glass-strong {
+    @apply bg-white/[0.07] border border-white/10 backdrop-blur-2xl;
+  }
+  .card {
+    @apply glass rounded-2xl shadow-glass;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium
+      transition-all duration-200 select-none disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn text-white shadow-glow;
+    background: linear-gradient(135deg, #2f6bff, #22d3ee);
+  }
+  .btn-ghost {
+    @apply btn glass hover:bg-white/10 text-slate-200;
+  }
+  .btn-icon {
+    @apply btn h-9 w-9 p-0 glass hover:bg-white/10;
+  }
+  .field {
+    @apply w-full rounded-xl bg-black/30 border border-white/10 px-3 py-2 text-sm
+      outline-none transition focus:border-electric/70 focus:ring-2 focus:ring-electric/25;
+  }
+  .label {
+    @apply text-[11px] font-semibold uppercase tracking-wider text-slate-400;
+  }
+  .nav-item {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-400
+      transition-all hover:text-white hover:bg-white/[0.06];
+  }
+  .nav-item[data-active='true'] {
+    @apply text-white bg-white/[0.08];
+  }
+}
+
+/* Range sliders */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2f6bff, #22d3ee);
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(47, 107, 255, 0.6);
+  border: 2px solid #05070d;
+}
+input[type='range']::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border: 2px solid #05070d;
+  border-radius: 50%;
+  background: #2f6bff;
+  cursor: pointer;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
